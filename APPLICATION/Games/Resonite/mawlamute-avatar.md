@@ -88,31 +88,72 @@ This avatar follows the [Avatar Standard](https://wiki.resonite.com/Avatar_stand
 
 Most expression and personalization functionality is self-contained in the Core Add-On. It is possible to uninstall and re-install this system at any time. The avatar contains several DynamicValueVariableDrivers that listen to values set by this module.
 
-### Blendshapes
+### Standardized Variables
+
+This avatar follows the [Avatar Standard](https://wiki.resonite.com/Avatar_standard) (up to spec as of December 2026).
+
+#### Blendshapes
 
 Only a subset of Blendshapes are available as dynamic variables. The rest can be either reserved or baked for performance. Keep in mind that some may be used in the future for clothes compatibility.
 
+#### Materials
+
+- <span class="type type-IAssetProvider_1">IAssetProvider&lt;Material&gt;</span> `Material.Body`
+- <span class="type type-IAssetProvider_1">IAssetProvider&lt;Material&gt;</span> `Material.Body.Away` - This is used as the fallback for all away materials
+- <span class="type type-IAssetProvider_1">IAssetProvider&lt;Material&gt;</span> `Material.Eyes`
+- <span class="type type-IAssetProvider_1">IAssetProvider&lt;Material&gt;</span> `Material.Fur`
+- <span class="type type-IAssetProvider_1">IAssetProvider&lt;Material&gt;</span> `Material.LenseCap`
+- <span class="type type-IAssetProvider_1">IAssetProvider&lt;Material&gt;</span> `Material.Misc`
+
+
+- <span class="type type-IAssetProvider_1">IAssetProvider&lt;Material&gt;</span> `Material.TailMaw`
+- <span class="type type-IAssetProvider_1">IAssetProvider&lt;Material&gt;</span> `Material.TailMaw.Away`
+
+
+- <span class="type type-IAssetProvider_1">IAssetProvider&lt;Material&gt;</span> `Material.NormalMaw`
+- <span class="type type-IAssetProvider_1">IAssetProvider&lt;Material&gt;</span> `Material.NormalMaw.Away`
+
+#### Renderers
+
+- <span class="type type-SkinnedMeshRenderer">SkinnedMeshRenderer</span> `Renderer.Body`
+- `◂` <span class="type type-bool">bool</span> `Renderer.Body.Enabled`
+- <span class="type type-SkinnedMeshRenderer">SkinnedMeshRenderer</span> `Renderer.LightCone`
+- `◂` <span class="type type-bool">bool</span> `Renderer.LightCone.Enabled`
+
+- <span class="type type-SkinnedMeshRenderer">SkinnedMeshRenderer</span> `Renderer.NormalTail`
+- `◂` <span class="type type-bool">bool</span> `Renderer.NormalTail.Enabled`
+
+- <span class="type type-SkinnedMeshRenderer">SkinnedMeshRenderer</span> `Renderer.TailMaw`
+- `◂` <span class="type type-bool">bool</span> `Renderer.TailMaw.Enabled`
+
+- <span class="type type-SkinnedMeshRenderer">SkinnedMeshRenderer</span> `Renderer.TechTrash_Boots`
+- `◂` <span class="type type-bool">bool</span> `Renderer.TechTrash_Boots.Enabled`
+- <span class="type type-SkinnedMeshRenderer">SkinnedMeshRenderer</span> `Renderer.TechTrash_Jacket`
+- `◂` <span class="type type-bool">bool</span> `Renderer.TechTrash_Jacket.Enabled`
+- <span class="type type-SkinnedMeshRenderer">SkinnedMeshRenderer</span> `Renderer.TechTrash_Leggings`
+- `◂` <span class="type type-bool">bool</span> `Renderer.TechTrash_Leggings.Enabled`
+- <span class="type type-SkinnedMeshRenderer">SkinnedMeshRenderer</span> `Renderer.TechTrash_Shorts`
+- `◂` <span class="type type-bool">bool</span> `Renderer.TechTrash_Shorts.Enabled`
+- <span class="type type-SkinnedMeshRenderer">SkinnedMeshRenderer</span> `Renderer.TechTrash_Stockings`
+- `◂` <span class="type type-bool">bool</span> `Renderer.TechTrash_Stockings.Enabled`
+- <span class="type type-SkinnedMeshRenderer">SkinnedMeshRenderer</span> `Renderer.TechTrash_Undershirt`
+- `◂` <span class="type type-bool">bool</span> `Renderer.TechTrash_Undershirt.Enabled`
+
 ### Non-Standardized variables
 
-These blendshapes trigger custom effects on the avatar. These variables are only provided by the core addon. However, variables marked with `◂` are listened to as drivers.
+These blendshapes trigger custom effects on the avatar. These variables are only provided by the core addon. However, variables marked with `◂` are dynamic variables the avatar or tail can receive as drivers.
 
 > [!Note]
 > Write backs are not yet documented
 
 #### Tail
 
-
-##### Default Tail
-
-- <span class="type type-bool">bool</span> `Pyhsics.FloorCollider`
-- <span class="type type-IDynamicBoneCollider">IDynamicBoneCollider</span> `Tail.FloorCollider`
+- `◂` <span class="type type-IDynamicBoneCollider">IDynamicBoneCollider</span> `Tail.FloorCollider`
 - <span class="type type-int">int</span> `Tail.Pose`
 - <span class="type type-float">float</span> `Tail.WagSpeed`
 
-##### Tailmaw
+##### Tailmaw-Only
 
-- <span class="type type-SkinnedMeshRenderer">SkinnedMeshRenderer</span> `Renderer.TailMaw`
-- <span class="type type-bool">bool</span> `Renderer.TailMaw.Enabled`
 - <span class="type type-bool">bool</span> `TailMaw.Bite`
 - <span class="type type-bool">bool</span> `TailMaw.Bite.Interactions`
 - <span class="type type-bool">bool</span> `Tailmaw.BreathFX`
@@ -136,16 +177,17 @@ These blendshapes trigger custom effects on the avatar. These variables are only
 #### Eyes
 
 - <span class="type type-bool">bool</span> `Face.Blinking`
+- `◂`<span class="type type-bool">bool</span> `EyeManager.DisableBlinking`
+
 
 - <span class="type type-int">int</span> `Mawlamute.EyeType`
 - <span class="type type-bool">bool</span> `Mawlamute.Face.CloseEyes`
 
 
-- <span class="type type-bool">bool</span> `EyeManager.DisableBlinking`
-- <span class="type type-float">float</span> `EyeManager.EyeCloseOverride.Left`
-- <span class="type type-float">float</span> `EyeManager.EyeCloseOverride.Right`
-- <span class="type type-float">float</span> `EyeManager.EyesClosed.Left.Result`
-- <span class="type type-float">float</span> `EyeManager.EyesClosed.Right.Result`
+- `◂` <span class="type type-float">float</span> `EyeManager.EyeCloseOverride.Left`
+- `◂` <span class="type type-float">float</span> `EyeManager.EyeCloseOverride.Right`
+- <span class="type type-float">float</span> `EyeManager.EyesClosed.Left.Result` - The current blinking value
+- <span class="type type-float">float</span> `EyeManager.EyesClosed.Right.Result` - The current blinking value
 
 #### Expressions
 
@@ -172,15 +214,14 @@ These blendshapes trigger custom effects on the avatar. These variables are only
 - <span class="type type-int">int</span> `HandGestures.Gesture.Right`
 
 
-- <span class="type type-bool">bool</span> `Mawlamute.Shadow.Toggle`
-- <span class="type type-float">float</span> `Mawlamute.Shadow.Fade`
-- <span class="type type-float">float3</span> `Mawlamute.Shadow.Slicer.Normal`
-- <span class="type type-float">float3</span> `Mawlamute.Shadow.Slicer.Position`
+- `◂` <span class="type type-bool">bool</span> `Mawlamute.Shadow.Toggle`
+- `◂` <span class="type type-float">float</span> `Mawlamute.Shadow.Fade`
+- <span class="type type-float">float3</span> `Mawlamute.Shadow.Slicer.Normal` - A field giving the global transform of the slicer
+- <span class="type type-float">float3</span> `Mawlamute.Shadow.Slicer.Position` - A field giving the global transform of the slicer
 
 
 - <span class="type type-bool">bool</span> `Renderer.LightCone.Enabled`
 - <span class="type type-float">float</span> `Renderer.LightCone.Brightness`
-- <span class="type type-SkinnedMeshRenderer">SkinnedMeshRenderer</span> `Renderer.LightCone`
 
 #### Interactions
 
@@ -199,19 +240,18 @@ These blendshapes trigger custom effects on the avatar. These variables are only
 
 #### Body
 
-- <span class="type type-bool">bool</span> `DynamicBoneChain.Breasts.Enabled`
-- <span class="type type-bool">bool</span> `DynamicBoneChain.Butt.Enabled`
-- <span class="type type-bool">bool</span> `DynamicBoneChain.Toes.Enabled`
-- <span class="type type-bool">bool</span> `DynamicBoneChain.Tummy.Enabled`
+- `◂` <span class="type type-bool">bool</span> `DynamicBoneChain.Breasts.Enabled`
+- `◂` <span class="type type-bool">bool</span> `DynamicBoneChain.Butt.Enabled`
+- `◂` <span class="type type-bool">bool</span> `DynamicBoneChain.Toes.Enabled`
+- `◂` <span class="type type-bool">bool</span> `DynamicBoneChain.Tummy.Enabled`
+- `◂` <span class="type type-bool">bool</span> `DynamicBoneChain.DynamicPlayerCollisison`
 
 #### Clothing
 
-- <span class="type type-float">float?</span> `LocomotionAnimationFeetMetrics.FootHeight`
+- `◂` <span class="type type-float">float?</span> `LocomotionAnimationFeetMetrics.FootHeight`
 
 ##### TechTrash
 
-- <span class="type type-SkinnedMeshRenderer">SkinnedMeshRenderer</span> `Renderer.TechTrash`
-- <span class="type type-bool">bool</span> `Renderer.TechTrash.Enabled`
 - <span class="type type-bool">bool</span> `Clothing.TechTrash.Boots`
 - <span class="type type-string">string</span> `Clothing.TechTrash.Boots`
 - <span class="type type-bool">bool</span> `Clothing.TechTrash.Jacket`
@@ -227,50 +267,16 @@ These blendshapes trigger custom effects on the avatar. These variables are only
 
 #### Puppeting
 
-- <span class="type type-float">float</span> `Puppet.Ear.Back.L`
-- <span class="type type-float">float</span> `Puppet.Ear.Back.R`
-- <span class="type type-float">float</span> `Puppet.Ear.Deflect.L`
-- <span class="type type-float">float</span> `Puppet.Ear.Deflect.R`
+- `◂` <span class="type type-float">float</span> `Puppet.Ear.Back.L`
+- `◂` <span class="type type-float">float</span> `Puppet.Ear.Back.R`
+- `◂` <span class="type type-float">float</span> `Puppet.Ear.Deflect.L`
+- `◂` <span class="type type-float">float</span> `Puppet.Ear.Deflect.R`
 - <span class="type type-bool">bool</span> `Puppet.Ear.Enabled`
 - <span class="type type-bool">bool</span> `Puppet.Toes.Enabled`
-- <span class="type type-float">float</span> `Puppet.Toes.L`
-- <span class="type type-float">float</span> `Puppet.Toes.R`
-- <span class="type type-float">float</span> `Puppet.Tongue`
+- `◂` <span class="type type-float">float</span> `Puppet.Toes.L`
+- `◂` <span class="type type-float">float</span> `Puppet.Toes.R`
+- `◂` <span class="type type-float">float</span> `Puppet.Tongue`
 - <span class="type type-float">float</span> `Puppet.Tongue.Slider`
-
-<!-- panels:start -->
-
-<!-- div:title-panel -->
-
-#### Materials
-
-<!-- div:right-panel -->
-
-> [!Note]
-> Materials are technically standard-variables maned, but are included anyways.
-
-<!-- div:left-panel -->
-
-- <span class="type type-IAssetProvider_1">IAssetProvider\`1[Material]</span> `Material.Body`
-- <span class="type type-IAssetProvider_1">IAssetProvider\`1[Material]</span> `Material.Body.Away`
-- <span class="type type-IAssetProvider_1">IAssetProvider\`1[Material]</span> `Material.Eyes`
-- <span class="type type-IAssetProvider_1">IAssetProvider\`1[Material]</span> `Material.Fur`
-- <span class="type type-IAssetProvider_1">IAssetProvider\`1[Material]</span> `Material.LenseCap`
-- <span class="type type-IAssetProvider_1">IAssetProvider\`1[Material]</span> `Material.Misc`
-- <span class="type type-IAssetProvider_1">IAssetProvider\`1[Material]</span> `Material.TailMaw`
-- <span class="type type-IAssetProvider_1">IAssetProvider\`1[Material]</span> `Material.TailMaw.Away`
-
-<!-- panels:end -->
-
-#### Custom Systems
-
-- <span class="type type-slot">slot</span> `RadialSliderMenu.Root`
-
-<!--
-#### Toes
-#### Ears
-#### Headpats
--->
 
 <style>
   .type {
