@@ -84,34 +84,30 @@ The Mawlamute Core add-on comes pre-installed with the avatar and is fully custo
 
 ## Technical Documentation
 
-This avatar follows the [Avatar Standard](https://wiki.resonite.com/Avatar_standard) (up to spec as of November 2026).
+This avatar follows the [Avatar Standard](https://wiki.resonite.com/Avatar_standard) (up to spec as of December 2026).
 
 Most expression and personalization functionality is self-contained in the Core Add-On. It is possible to uninstall and re-install this system at any time. The avatar contains several DynamicValueVariableDrivers that listen to values set by this module.
 
-### Standardized Variables
-
-This avatar follows the [Avatar Standard](https://wiki.resonite.com/Avatar_standard) (up to spec as of December 2026).
-
-#### Blendshapes
+### Blendshapes
 
 Only a subset of Blendshapes are available as dynamic variables. The rest can be either reserved or baked for performance. Keep in mind that some may be used in the future for clothes compatibility.
 
-#### Materials
+### Materials
 
-- <span class="type type-IAssetProvider_1">IAssetProvider&lt;Material&gt;</span> `Material.Body`
-- <span class="type type-IAssetProvider_1">IAssetProvider&lt;Material&gt;</span> `Material.Body.Away` - This is used as the fallback for all away materials
-- <span class="type type-IAssetProvider_1">IAssetProvider&lt;Material&gt;</span> `Material.Eyes`
-- <span class="type type-IAssetProvider_1">IAssetProvider&lt;Material&gt;</span> `Material.Fur`
-- <span class="type type-IAssetProvider_1">IAssetProvider&lt;Material&gt;</span> `Material.LenseCap`
-- <span class="type type-IAssetProvider_1">IAssetProvider&lt;Material&gt;</span> `Material.Misc`
-
-
-- <span class="type type-IAssetProvider_1">IAssetProvider&lt;Material&gt;</span> `Material.TailMaw`
-- <span class="type type-IAssetProvider_1">IAssetProvider&lt;Material&gt;</span> `Material.TailMaw.Away`
+- <span class="type type-IAssetProvider_1">IAssetProvider\<Material\></span> `Material.Body`
+- <span class="type type-IAssetProvider_1">IAssetProvider\<Material\></span> `Material.Body.Away` - This is used as the fallback for all away materials
+- <span class="type type-IAssetProvider_1">IAssetProvider\<Material\></span> `Material.Eyes`
+- <span class="type type-IAssetProvider_1">IAssetProvider\<Material\></span> `Material.Fur`
+- <span class="type type-IAssetProvider_1">IAssetProvider\<Material\></span> `Material.LenseCap`
+- <span class="type type-IAssetProvider_1">IAssetProvider\<Material\></span> `Material.Misc`
 
 
-- <span class="type type-IAssetProvider_1">IAssetProvider&lt;Material&gt;</span> `Material.NormalMaw`
-- <span class="type type-IAssetProvider_1">IAssetProvider&lt;Material&gt;</span> `Material.NormalMaw.Away`
+- <span class="type type-IAssetProvider_1">IAssetProvider\<Material\></span> `Material.TailMaw`
+- <span class="type type-IAssetProvider_1">IAssetProvider\<Material\></span> `Material.TailMaw.Away`
+
+
+- <span class="type type-IAssetProvider_1">IAssetProvider\<Material\></span> `Material.NormalMaw`
+- <span class="type type-IAssetProvider_1">IAssetProvider\<Material\></span> `Material.NormalMaw.Away`
 
 #### Renderers
 
@@ -120,11 +116,14 @@ Only a subset of Blendshapes are available as dynamic variables. The rest can be
 - <span class="type type-SkinnedMeshRenderer">SkinnedMeshRenderer</span> `Renderer.LightCone`
 - `◂` <span class="type type-bool">bool</span> `Renderer.LightCone.Enabled`
 
+
 - <span class="type type-SkinnedMeshRenderer">SkinnedMeshRenderer</span> `Renderer.NormalTail`
 - `◂` <span class="type type-bool">bool</span> `Renderer.NormalTail.Enabled`
 
+
 - <span class="type type-SkinnedMeshRenderer">SkinnedMeshRenderer</span> `Renderer.TailMaw`
 - `◂` <span class="type type-bool">bool</span> `Renderer.TailMaw.Enabled`
+
 
 - <span class="type type-SkinnedMeshRenderer">SkinnedMeshRenderer</span> `Renderer.TechTrash_Boots`
 - `◂` <span class="type type-bool">bool</span> `Renderer.TechTrash_Boots.Enabled`
@@ -142,9 +141,6 @@ Only a subset of Blendshapes are available as dynamic variables. The rest can be
 ### Non-Standardized variables
 
 These blendshapes trigger custom effects on the avatar. These variables are only provided by the core addon. However, variables marked with `◂` are dynamic variables the avatar or tail can receive as drivers.
-
-> [!Note]
-> Write backs are not yet documented
 
 #### Tail
 
@@ -263,7 +259,7 @@ These blendshapes trigger custom effects on the avatar. These variables are only
 - <span class="type type-bool">bool</span> `Clothing.TechTrash.Stockings`
 - <span class="type type-string">string</span> `Clothing.TechTrash.Stockings`
 - <span class="type type-bool">bool</span> `Clothing.TechTrash.Undershirt`
-- <span class="type type-string">string</span> `Clothing.TechTrash.Undershirt
+- <span class="type type-string">string</span> `Clothing.TechTrash.Undershirt`
 
 #### Puppeting
 
